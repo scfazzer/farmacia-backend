@@ -38,7 +38,12 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Probar, analizar y esperar el Quality Gate
+      - name: Ejecutar pruebas y generar cobertura
+        shell: powershell
+        env:
+          JAVA_TOOL_OPTIONS: '-Xmx384m -XX:+UseSerialGC -XX:ActiveProcessorCount=2'
+        run: .\mvnw.cmd -B clean verify
+      - name: Analizar y esperar el Quality Gate
         shell: powershell
         env:
           SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
@@ -47,4 +52,4 @@ jobs:
           if (-not $env:SONAR_HOST_URL -or -not $env:SONAR_TOKEN) {
             throw 'Configura SONAR_HOST_URL y SONAR_TOKEN en GitHub.'
           }
-          .\mvnw.cmd -B clean verify sonar:sonar '-Dsonar.qualitygate.wait=true'
+          .\mvnw.cmd -B sonar:sonar '-Dsonar.qualitygate.wait=true'
