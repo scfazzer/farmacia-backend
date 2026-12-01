@@ -1,5 +1,4 @@
 package com.farmaciasalud.controller;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
@@ -14,9 +13,18 @@ import java.util.Map;
 @RequestMapping("/api/auth")
 public class AuthController {
 
-    @Autowired private UsuarioRepository usuarioRepo;
-    @Autowired private JwtService jwtService;
-    @Autowired private PasswordEncoder passEncoder;
+    private final UsuarioRepository usuarioRepo;
+    private final JwtService jwtService;
+    private final PasswordEncoder passEncoder;
+
+    public AuthController(
+            UsuarioRepository usuarioRepo,
+            JwtService jwtService,
+            PasswordEncoder passEncoder) {
+        this.usuarioRepo = usuarioRepo;
+        this.jwtService = jwtService;
+        this.passEncoder = passEncoder;
+    }
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@Valid @RequestBody LoginRequest req) {

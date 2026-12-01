@@ -1,7 +1,6 @@
 package com.farmaciasalud.controller;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.farmaciasalud.dto.response.DashboardResponse;
@@ -12,10 +11,18 @@ import com.farmaciasalud.service.IMedicamentoService;
 @RequestMapping("/api/dashboard")
 public class DashboardController {
 
-    @Autowired private MedicamentoRepository medRepo;
-    @Autowired private ClienteRepository clienteRepo;
-    @Autowired private VentaRepository ventaRepo;
-    @Autowired private IMedicamentoService medicamentoService;
+    private final MedicamentoRepository medRepo;
+    private final ClienteRepository clienteRepo;
+    private final VentaRepository ventaRepo;
+
+    public DashboardController(
+            MedicamentoRepository medRepo,
+            ClienteRepository clienteRepo,
+            VentaRepository ventaRepo) {
+        this.medRepo = medRepo;
+        this.clienteRepo = clienteRepo;
+        this.ventaRepo = ventaRepo;
+    }
 
     @GetMapping
     public ResponseEntity<DashboardResponse> resumen() {

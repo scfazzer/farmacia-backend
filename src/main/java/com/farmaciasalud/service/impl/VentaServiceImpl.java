@@ -1,7 +1,6 @@
 package com.farmaciasalud.service.impl;
 import java.time.LocalDateTime;
 import java.util.*;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.farmaciasalud.dto.request.VentaRequest;
@@ -16,12 +15,27 @@ import com.farmaciasalud.service.Mapper;
 @Service
 public class VentaServiceImpl implements IVentaService {
 
-    @Autowired private VentaRepository ventaRepo;
-    @Autowired private UsuarioRepository usuarioRepo;
-    @Autowired private ClienteRepository clienteRepo;
-    @Autowired private MedicamentoRepository medRepo;
-    @Autowired private IMedicamentoService medicamentoService;
-    @Autowired private Mapper mapper;
+    private final VentaRepository ventaRepo;
+    private final UsuarioRepository usuarioRepo;
+    private final ClienteRepository clienteRepo;
+    private final MedicamentoRepository medRepo;
+    private final IMedicamentoService medicamentoService;
+    private final Mapper mapper;
+
+    public VentaServiceImpl(
+            VentaRepository ventaRepo,
+            UsuarioRepository usuarioRepo,
+            ClienteRepository clienteRepo,
+            MedicamentoRepository medRepo,
+            IMedicamentoService medicamentoService,
+            Mapper mapper) {
+        this.ventaRepo = ventaRepo;
+        this.usuarioRepo = usuarioRepo;
+        this.clienteRepo = clienteRepo;
+        this.medRepo = medRepo;
+        this.medicamentoService = medicamentoService;
+        this.mapper = mapper;
+    }
 
     @Override
     public List<VentaResponse> listar() {

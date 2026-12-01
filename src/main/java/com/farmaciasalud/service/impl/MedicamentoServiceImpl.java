@@ -1,7 +1,6 @@
 package com.farmaciasalud.service.impl;
 import java.time.LocalDate;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import com.farmaciasalud.dto.request.MedicamentoRequest;
@@ -15,10 +14,21 @@ import com.farmaciasalud.service.Mapper;
 @Service
 public class MedicamentoServiceImpl implements IMedicamentoService {
 
-    @Autowired private MedicamentoRepository repo;
-    @Autowired private CategoriaRepository catRepo;
-    @Autowired private ProveedorRepository provRepo;
-    @Autowired private Mapper mapper;
+    private final MedicamentoRepository repo;
+    private final CategoriaRepository catRepo;
+    private final ProveedorRepository provRepo;
+    private final Mapper mapper;
+
+    public MedicamentoServiceImpl(
+            MedicamentoRepository repo,
+            CategoriaRepository catRepo,
+            ProveedorRepository provRepo,
+            Mapper mapper) {
+        this.repo = repo;
+        this.catRepo = catRepo;
+        this.provRepo = provRepo;
+        this.mapper = mapper;
+    }
 
     @Override
     public PageResponse<MedicamentoResponse> listar(int pagina, int tamanio) {
@@ -28,9 +38,10 @@ public class MedicamentoServiceImpl implements IMedicamentoService {
     }
 
     @Override
-    public PageResponse<MedicamentoResponse> buscar(String q, int pagina, int tamanio) {
-        Pageable p = PageRequest.of(pagina, tamanio, Sort.by("nombre"));
-        Page<Medicamento> page = repo.buscarActivos(q, p);
+    public PageResponse<MedicamentoResponse> buscar(String q, Long categoriaId, Long proveedorId, Boolean requiereReceta,
+            int pagina, int tamanio) {
+        Pageable p = PageRequest.of(pagina, tamanio, Sort.by("nombre", "id"));
+        Page<Medicamento> page = repo.buscarActivos(q, categoriaId, proveedorId, requiereReceta, p);
         return toPage(page);
     }
 

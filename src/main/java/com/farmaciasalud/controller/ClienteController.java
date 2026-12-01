@@ -1,7 +1,6 @@
 package com.farmaciasalud.controller;
 import java.util.List;
 import java.util.Map;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import com.farmaciasalud.dto.request.ClienteRequest;
@@ -14,7 +13,11 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/clientes")
 public class ClienteController {
 
-    @Autowired private IClienteService service;
+    private final IClienteService service;
+
+    public ClienteController(IClienteService service) {
+        this.service = service;
+    }
 
     @GetMapping
     public List<ClienteResponse> listar() { return service.listar(); }

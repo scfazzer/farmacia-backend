@@ -2,7 +2,6 @@ package com.farmaciasalud.controller;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import com.farmaciasalud.dto.request.CategoriaRequest;
@@ -14,7 +13,11 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/categorias")
 public class CategoriaController {
 
-    @Autowired private ICategoriaService service;
+    private final ICategoriaService service;
+
+    public CategoriaController(ICategoriaService service) {
+        this.service = service;
+    }
 
     @GetMapping
     public List<CategoriaResponse> listar() { return service.listar(); }

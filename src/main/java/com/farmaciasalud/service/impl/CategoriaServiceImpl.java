@@ -1,6 +1,5 @@
 package com.farmaciasalud.service.impl;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.farmaciasalud.dto.request.CategoriaRequest;
 import com.farmaciasalud.dto.response.CategoriaResponse;
@@ -14,8 +13,13 @@ import com.farmaciasalud.service.Mapper;
 @Service
 public class CategoriaServiceImpl implements ICategoriaService {
 
-    @Autowired private CategoriaRepository repo;
-    @Autowired private Mapper mapper;
+    private final CategoriaRepository repo;
+    private final Mapper mapper;
+
+    public CategoriaServiceImpl(CategoriaRepository repo, Mapper mapper) {
+        this.repo = repo;
+        this.mapper = mapper;
+    }
 
     @Override
     public List<CategoriaResponse> listar() {

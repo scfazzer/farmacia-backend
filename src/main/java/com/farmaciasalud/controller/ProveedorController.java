@@ -1,7 +1,6 @@
 package com.farmaciasalud.controller;
 import java.util.List;
 import java.util.Map;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import com.farmaciasalud.dto.request.ProveedorRequest;
@@ -13,7 +12,11 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/proveedores")
 public class ProveedorController {
 
-    @Autowired private IProveedorService service;
+    private final IProveedorService service;
+
+    public ProveedorController(IProveedorService service) {
+        this.service = service;
+    }
 
     @GetMapping
     public List<ProveedorResponse> listar() { return service.listar(); }

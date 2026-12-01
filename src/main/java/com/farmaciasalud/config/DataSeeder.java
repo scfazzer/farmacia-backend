@@ -1,5 +1,7 @@
 package com.farmaciasalud.config;
-import org.springframework.beans.factory.annotation.Autowired;
+
+import java.util.UUID;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -13,34 +15,54 @@ import com.farmaciasalud.repository.UsuarioRepository;
 @Component
 public class DataSeeder implements CommandLineRunner {
 
-    @Autowired private UsuarioRepository repo;
-    @Autowired private PasswordEncoder passEncoder;
+    private final UsuarioRepository repo;
+    private final PasswordEncoder passEncoder;
+    private final String adminPassword;
+    private final String employeePassword;
+
+    public DataSeeder(
+            UsuarioRepository repo,
+            PasswordEncoder passEncoder,
+            @Value("${app.seed.admin-password:}") String adminPassword,
+            @Value("${app.seed.employee-password:}") String employeePassword) {
+        this.repo = repo;
+        this.passEncoder = passEncoder;
+        this.adminPassword = adminPassword;
+        this.employeePassword = employeePassword;
+    }
 
     @Override
     public void run(String... args) {
         if (repo.count() > 0) return;
 
+        String resolvedAdminPwd = resolvePassword(adminPassword);
+        String resolvedEmpPwd = resolvePassword(employeePassword);
+
         Usuario admin = new Usuario();
         admin.setUsername("admin");
-        admin.setPassword(passEncoder.encode("Admin@2025"));
+        admin.setPassword(passEncoder.encode(resolvedAdminPwd));
         admin.setNombreCompleto("Administrador del Sistema");
         admin.setRol(Usuario.Rol.ADMIN);
         repo.save(admin);
 
         Usuario emp1 = new Usuario();
         emp1.setUsername("empleado1");
-        emp1.setPassword(passEncoder.encode("Empleado@2025"));
+        emp1.setPassword(passEncoder.encode(resolvedEmpPwd));
         emp1.setNombreCompleto("María García López");
         emp1.setRol(Usuario.Rol.EMPLEADO);
         repo.save(emp1);
 
         Usuario emp2 = new Usuario();
         emp2.setUsername("empleado2");
-        emp2.setPassword(passEncoder.encode("Empleado@2025"));
+        emp2.setPassword(passEncoder.encode(resolvedEmpPwd));
         emp2.setNombreCompleto("Carlos Quispe Mamani");
         emp2.setRol(Usuario.Rol.EMPLEADO);
         repo.save(emp2);
+    }
 
-        System.out.println(">>> Usuarios creados: admin/Admin@2025 | empleado1/Empleado@2025 | empleado2/Empleado@2025");
+    private String resolvePassword(String configured) {
+        return (configured != null && !configured.isBlank())
+                ? configured
+                : UUID.randomUUID().toString();
     }
 }

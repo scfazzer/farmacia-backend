@@ -6,7 +6,8 @@ import com.farmaciasalud.dto.response.PageResponse;
 
 public interface IMedicamentoService {
     PageResponse<MedicamentoResponse> listar(int pagina, int tamanio);
-    PageResponse<MedicamentoResponse> buscar(String q, int pagina, int tamanio);
+    PageResponse<MedicamentoResponse> buscar(String q, Long categoriaId, Long proveedorId, Boolean requiereReceta,
+            int pagina, int tamanio);
     MedicamentoResponse obtenerPorId(Long id);
     List<MedicamentoResponse> porCategoria(Long categoriaId);
     List<MedicamentoResponse> porProveedor(Long proveedorId);

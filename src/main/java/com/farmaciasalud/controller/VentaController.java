@@ -1,7 +1,6 @@
 package com.farmaciasalud.controller;
 import java.time.LocalDateTime;
 import java.util.*;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -14,7 +13,11 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/ventas")
 public class VentaController {
 
-    @Autowired private IVentaService service;
+    private final IVentaService service;
+
+    public VentaController(IVentaService service) {
+        this.service = service;
+    }
 
     @GetMapping
     public List<VentaResponse> listar() { return service.listar(); }

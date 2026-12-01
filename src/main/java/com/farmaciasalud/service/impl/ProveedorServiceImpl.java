@@ -1,6 +1,5 @@
 package com.farmaciasalud.service.impl;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.farmaciasalud.dto.request.ProveedorRequest;
 import com.farmaciasalud.dto.response.ProveedorResponse;
@@ -14,8 +13,13 @@ import com.farmaciasalud.service.Mapper;
 @Service
 public class ProveedorServiceImpl implements IProveedorService {
 
-    @Autowired private ProveedorRepository repo;
-    @Autowired private Mapper mapper;
+    private final ProveedorRepository repo;
+    private final Mapper mapper;
+
+    public ProveedorServiceImpl(ProveedorRepository repo, Mapper mapper) {
+        this.repo = repo;
+        this.mapper = mapper;
+    }
 
     @Override public List<ProveedorResponse> listar() {
         return repo.findAll().stream().map(mapper::toResponse).toList();

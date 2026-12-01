@@ -1,6 +1,5 @@
 package com.farmaciasalud.service.impl;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.farmaciasalud.dto.request.UsuarioRequest;
@@ -14,9 +13,18 @@ import com.farmaciasalud.service.Mapper;
 @Service
 public class UsuarioServiceImpl implements IUsuarioService {
 
-    @Autowired private UsuarioRepository repo;
-    @Autowired private PasswordEncoder passEncoder;
-    @Autowired private Mapper mapper;
+    private final UsuarioRepository repo;
+    private final PasswordEncoder passEncoder;
+    private final Mapper mapper;
+
+    public UsuarioServiceImpl(
+            UsuarioRepository repo,
+            PasswordEncoder passEncoder,
+            Mapper mapper) {
+        this.repo = repo;
+        this.passEncoder = passEncoder;
+        this.mapper = mapper;
+    }
 
     @Override public List<UsuarioResponse> listar() {
         return repo.findAll().stream().map(mapper::toResponse).toList();

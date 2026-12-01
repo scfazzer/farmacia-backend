@@ -1,9 +1,11 @@
 package com.farmaciasalud.service;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import javax.crypto.SecretKey;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import com.farmaciasalud.dto.response.AuthResponse;
 import com.farmaciasalud.model.Usuario;
@@ -14,12 +16,19 @@ import io.jsonwebtoken.security.Keys;
 @Service
 public class JwtService {
 
-    private static final String SECRET_KEY =
-            "FarmaciaS@ludPlus.API.SecretKey.2025.Segura!!.SuperSecreta";
     private static final long EXPIRATION_MS = 7200000L; // 2 horas
+    private final SecretKey key;
+
+    public JwtService(@Value("${jwt.secret:}") String secret) {
+        if (secret != null && secret.getBytes(StandardCharsets.UTF_8).length >= 32) {
+            this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        } else {
+            this.key = Jwts.SIG.HS256.key().build();
+        }
+    }
 
     private SecretKey signingKey() {
-        return Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
+        return key;
     }
 
     public Date fechaEmision() { return new Date(System.currentTimeMillis()); }

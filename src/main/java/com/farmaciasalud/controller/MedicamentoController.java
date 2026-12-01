@@ -1,7 +1,6 @@
 package com.farmaciasalud.controller;
 import java.util.List;
 import java.util.Map;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import com.farmaciasalud.dto.request.MedicamentoRequest;
@@ -13,7 +12,11 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/medicamentos")
 public class MedicamentoController {
 
-    @Autowired private IMedicamentoService service;
+    private final IMedicamentoService service;
+
+    public MedicamentoController(IMedicamentoService service) {
+        this.service = service;
+    }
 
     @GetMapping
     public ResponseEntity<PageResponse<MedicamentoResponse>> listar(
@@ -24,10 +27,13 @@ public class MedicamentoController {
 
     @GetMapping("/buscar")
     public ResponseEntity<PageResponse<MedicamentoResponse>> buscar(
-            @RequestParam String q,
+            @RequestParam(required = false) String q,
+            @RequestParam(required = false) Long categoriaId,
+            @RequestParam(required = false) Long proveedorId,
+            @RequestParam(required = false) Boolean requiereReceta,
             @RequestParam(defaultValue = "0") int pagina,
             @RequestParam(defaultValue = "10") int tamanio) {
-        return ResponseEntity.ok(service.buscar(q, pagina, tamanio));
+        return ResponseEntity.ok(service.buscar(q, categoriaId, proveedorId, requiereReceta, pagina, tamanio));
     }
 
     @GetMapping("/{id}")

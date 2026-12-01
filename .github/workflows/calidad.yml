@@ -1,0 +1,50 @@
+name: Calidad backend
+
+on:
+  pull_request:
+    branches: [main, master]
+  push:
+    branches: [develop, main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas-backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: mvn -B clean verify
+
+  sonar-backend:
+    if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+    needs: pruebas-backend
+    runs-on: [self-hosted, Windows, sonar]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Probar, analizar y esperar el Quality Gate
+        shell: powershell
+        env:
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          if (-not $env:SONAR_HOST_URL -or -not $env:SONAR_TOKEN) {
+            throw 'Configura SONAR_HOST_URL y SONAR_TOKEN en GitHub.'
+          }
+          .\mvnw.cmd -B clean verify sonar:sonar '-Dsonar.qualitygate.wait=true'
