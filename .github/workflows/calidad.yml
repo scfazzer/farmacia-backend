@@ -53,3 +53,14 @@ jobs:
             throw 'Configura SONAR_HOST_URL y SONAR_TOKEN en GitHub.'
           }
           .\mvnw.cmd -B sonar:sonar '-Dsonar.qualitygate.wait=true'
+
+  imagen-backend:
+    needs: sonar-backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Construir imagen del backend
+        run: docker build --tag "farmacia-backend:${GITHUB_SHA}" .
