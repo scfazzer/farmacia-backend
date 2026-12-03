@@ -58,9 +58,29 @@ jobs:
     needs: sonar-backend
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Construir imagen del backend
         run: docker build --tag "farmacia-backend:${GITHUB_SHA}" .
+      - name: Autenticarse en Azure por OIDC
+        uses: azure/login@v2.4.0
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Publicar imagen en Azure Container Registry
+        env:
+          ACR_NAME: ${{ vars.ACR_NAME }}
+          ACR_LOGIN_SERVER: ${{ vars.ACR_LOGIN_SERVER }}
+        run: |
+          : "${ACR_NAME:?Configura ACR_NAME en GitHub}"
+          : "${ACR_LOGIN_SERVER:?Configura ACR_LOGIN_SERVER en GitHub}"
+          az acr login --name "$ACR_NAME" --resource-group rg-farmacia-saas
+          image="$ACR_LOGIN_SERVER/farmacia-backend:$GITHUB_SHA"
+          docker tag "farmacia-backend:$GITHUB_SHA" "$image"
+          docker push "$image"
