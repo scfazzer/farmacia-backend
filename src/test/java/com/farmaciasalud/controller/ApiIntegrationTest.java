@@ -21,13 +21,27 @@ import static org.springframework.security.test.web.servlet.setup.SecurityMockMv
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest
+@SpringBootTest(properties = "app.cors.additional-origins=http://192.168.1.13:8080")
 class ApiIntegrationTest {
 
     @Autowired
     private WebApplicationContext wac;
 
     private MockMvc mockMvc;
+
+    @Test
+    void loginPreflightAcceptsOnlyTheConfiguredLanOrigin() throws Exception {
+        mockMvc.perform(options("/api/auth/login")
+                        .header("Origin", "http://192.168.1.13:8080")
+                        .header("Access-Control-Request-Method", "POST")
+                        .header("Access-Control-Request-Headers", "Content-Type"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "http://192.168.1.13:8080"));
+        mockMvc.perform(options("/api/auth/login")
+                        .header("Origin", "http://192.168.1.13:8081")
+                        .header("Access-Control-Request-Method", "POST"))
+                .andExpect(status().isForbidden());
+    }
 
     @BeforeEach
     void setupMockMvc() {

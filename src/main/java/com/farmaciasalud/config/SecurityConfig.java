@@ -1,5 +1,6 @@
 package com.farmaciasalud.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -28,6 +29,9 @@ public class SecurityConfig {
     private final JwtFilter jwtFilter;
     private final KeycloakJwtAuthenticationConverter keycloakJwtAuthenticationConverter;
 
+    @Value("${app.cors.additional-origins:}")
+    private String additionalOrigins = "";
+
     public SecurityConfig(
             JwtFilter jwtFilter,
             KeycloakJwtAuthenticationConverter keycloakJwtAuthenticationConverter) {
@@ -51,6 +55,11 @@ public class SecurityConfig {
             "https://*.pages.dev",
             "http://localhost:8180"
         ));
+        for (String origin : additionalOrigins.split(",")) {
+            if (!origin.isBlank()) {
+                config.addAllowedOrigin(origin.trim());
+            }
+        }
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setExposedHeaders(List.of("Authorization", "Content-Disposition"));
