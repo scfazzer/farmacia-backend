@@ -29,7 +29,7 @@ public class KeycloakDemoController {
         Map<String, Object> response = new LinkedHashMap<>();
         response.put("status", "SUCCESS");
         response.put("access", "PUBLIC");
-        response.put("message", "La API pública de Farmacia Salud está disponible.");
+        response.put("message", "La API de Farmacia Salud está lista para recibir solicitudes.");
         response.put("timestamp", LocalDateTime.now());
         return ResponseEntity.ok(response);
     }
