@@ -1,6 +1,11 @@
 package com.farmaciasalud.dto.request;
+
+import lombok.Getter;
+import lombok.Setter;
 import jakarta.validation.constraints.*;
 
+@Getter
+@Setter
 public class ProveedorRequest {
     @NotBlank(message = "El nombre es obligatorio")
     @Size(max = 150)
@@ -21,9 +26,4 @@ public class ProveedorRequest {
     private String email;
 
     public ProveedorRequest() {}
-    public String getNombre() { return nombre; } public void setNombre(String n) { this.nombre = n; }
-    public String getRuc() { return ruc; } public void setRuc(String r) { this.ruc = r; }
-    public String getDireccion() { return direccion; } public void setDireccion(String d) { this.direccion = d; }
-    public String getTelefono() { return telefono; } public void setTelefono(String t) { this.telefono = t; }
-    public String getEmail() { return email; } public void setEmail(String e) { this.email = e; }
 }

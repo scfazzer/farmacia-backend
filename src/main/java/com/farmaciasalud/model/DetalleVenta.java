@@ -1,6 +1,11 @@
 package com.farmaciasalud.model;
+
+import lombok.Getter;
+import lombok.Setter;
 import jakarta.persistence.*;
 
+@Getter
+@Setter
 @Entity @Table(name = "detalle_ventas")
 public class DetalleVenta {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,10 +24,4 @@ public class DetalleVenta {
     private Double subtotal;
 
     public DetalleVenta() {}
-    public Long getId() { return id; } public void setId(Long id) { this.id = id; }
-    public Venta getVenta() { return venta; } public void setVenta(Venta v) { this.venta = v; }
-    public Medicamento getMedicamento() { return medicamento; } public void setMedicamento(Medicamento m) { this.medicamento = m; }
-    public Integer getCantidad() { return cantidad; } public void setCantidad(Integer c) { this.cantidad = c; }
-    public Double getPrecioUnitario() { return precioUnitario; } public void setPrecioUnitario(Double p) { this.precioUnitario = p; }
-    public Double getSubtotal() { return subtotal; } public void setSubtotal(Double s) { this.subtotal = s; }
 }

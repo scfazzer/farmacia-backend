@@ -1,7 +1,12 @@
 package com.farmaciasalud.dto.request;
+
+import lombok.Getter;
+import lombok.Setter;
 import jakarta.validation.constraints.*;
 import com.farmaciasalud.model.Usuario;
 
+@Getter
+@Setter
 public class UsuarioRequest {
     @NotBlank(message = "El username es obligatorio")
     @Size(min = 3, max = 60, message = "El username debe tener entre 3 y 60 caracteres")
@@ -18,8 +23,4 @@ public class UsuarioRequest {
     private Usuario.Rol rol;
 
     public UsuarioRequest() {}
-    public String getUsername() { return username; } public void setUsername(String u) { this.username = u; }
-    public String getPassword() { return password; } public void setPassword(String p) { this.password = p; }
-    public String getNombreCompleto() { return nombreCompleto; } public void setNombreCompleto(String n) { this.nombreCompleto = n; }
-    public Usuario.Rol getRol() { return rol; } public void setRol(Usuario.Rol r) { this.rol = r; }
 }

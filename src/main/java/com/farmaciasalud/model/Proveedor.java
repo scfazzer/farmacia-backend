@@ -1,9 +1,15 @@
 package com.farmaciasalud.model;
+
+import lombok.Getter;
+import lombok.Setter;
+import lombok.AccessLevel;
 import java.time.LocalDateTime;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 import jakarta.persistence.*;
 
+@Getter
+@Setter
 @Entity @Table(name = "proveedores")
 public class Proveedor {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,18 +27,11 @@ public class Proveedor {
     @Column(nullable = false)
     private Boolean activo = true;
     @CreationTimestamp @Column(name = "created_at", updatable = false)
+    @Setter(AccessLevel.NONE)
     private LocalDateTime createdAt;
     @UpdateTimestamp @Column(name = "updated_at")
+    @Setter(AccessLevel.NONE)
     private LocalDateTime updatedAt;
 
     public Proveedor() {}
-    public Long getId() { return id; } public void setId(Long id) { this.id = id; }
-    public String getNombre() { return nombre; } public void setNombre(String n) { this.nombre = n; }
-    public String getRuc() { return ruc; } public void setRuc(String r) { this.ruc = r; }
-    public String getDireccion() { return direccion; } public void setDireccion(String d) { this.direccion = d; }
-    public String getTelefono() { return telefono; } public void setTelefono(String t) { this.telefono = t; }
-    public String getEmail() { return email; } public void setEmail(String e) { this.email = e; }
-    public Boolean getActivo() { return activo; } public void setActivo(Boolean a) { this.activo = a; }
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public LocalDateTime getUpdatedAt() { return updatedAt; }
 }

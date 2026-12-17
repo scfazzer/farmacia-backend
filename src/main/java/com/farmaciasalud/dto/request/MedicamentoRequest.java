@@ -1,7 +1,12 @@
 package com.farmaciasalud.dto.request;
+
+import lombok.Getter;
+import lombok.Setter;
 import jakarta.validation.constraints.*;
 import java.time.LocalDate;
 
+@Getter
+@Setter
 public class MedicamentoRequest {
     @NotBlank(message = "El nombre es obligatorio")
     @Size(max = 200)
@@ -41,16 +46,4 @@ public class MedicamentoRequest {
     private Long proveedorId;
 
     public MedicamentoRequest() {}
-    public String getNombre() { return nombre; } public void setNombre(String n) { this.nombre = n; }
-    public String getPrincipioActivo() { return principioActivo; } public void setPrincipioActivo(String p) { this.principioActivo = p; }
-    public String getPresentacion() { return presentacion; } public void setPresentacion(String p) { this.presentacion = p; }
-    public String getConcentracion() { return concentracion; } public void setConcentracion(String c) { this.concentracion = c; }
-    public Double getPrecioVenta() { return precioVenta; } public void setPrecioVenta(Double p) { this.precioVenta = p; }
-    public Double getPrecioCompra() { return precioCompra; } public void setPrecioCompra(Double p) { this.precioCompra = p; }
-    public Integer getStock() { return stock; } public void setStock(Integer s) { this.stock = s; }
-    public Integer getStockMinimo() { return stockMinimo; } public void setStockMinimo(Integer s) { this.stockMinimo = s; }
-    public LocalDate getFechaVencimiento() { return fechaVencimiento; } public void setFechaVencimiento(LocalDate f) { this.fechaVencimiento = f; }
-    public Boolean getRequiereReceta() { return requiereReceta; } public void setRequiereReceta(Boolean r) { this.requiereReceta = r; }
-    public Long getCategoriaId() { return categoriaId; } public void setCategoriaId(Long id) { this.categoriaId = id; }
-    public Long getProveedorId() { return proveedorId; } public void setProveedorId(Long id) { this.proveedorId = id; }
 }
